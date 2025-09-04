@@ -4,9 +4,6 @@ from pages.base_page import BasePage
 
 class OrderTaxiPage(BasePage):
 
-    def __init__(self, driver):
-        self.driver = driver
-
     @allure.step('Получаем список элементов тарифов')
     def list_of_tarifs(self):
         tariffs = self.get_all_elements(Locators.TARIFF_CARDS_ALL)

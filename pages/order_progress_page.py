@@ -5,9 +5,6 @@ from pages.base_page import BasePage
 
 class OrderProgressPage(BasePage):
 
-    def __init__(self, driver):
-        self.driver = driver
-
     @allure.step('Получаем элементы окна поиска машины: заголовок, таймер, доступные кнопки')
     def confirm_car_search_in_progress_info(self):
         self.wait_for_element_to_be_present(Locators.SEARCH_CAR_TIMER)

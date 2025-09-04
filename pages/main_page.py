@@ -4,9 +4,6 @@ from pages.base_page import BasePage
 
 class MainPage(BasePage):
 
-    def __init__(self, driver):
-        self.driver = driver
-
     @allure.step('Заполняем адрес начала маршрута')
     def fill_in_starting_address(self, address):
         self.enter_text(Locators.STARTING_POINT_INPUT_FIELD, address)
