@@ -1,6 +1,7 @@
 import allure
 from locators.locators import Locators
 from pages.base_page import BasePage
+from helpers import FormatInput
 
 class MainPage(BasePage):
 
@@ -33,13 +34,13 @@ class MainPage(BasePage):
         self.fill_in_starting_address(starting_address)
         self.fill_in_destination_address(destination_address)
         trip_cost = self.get_page_element_text(Locators.TRIP_COST)
-        trip_cost_formated = self.get_trip_cost(trip_cost)
+        trip_cost_formated = FormatInput.format_input(trip_cost)
         return trip_cost_formated
     
     @allure.step('Получаем стоимость поездки')
     def get_trip_cost_formated(self):
         trip_cost = self.get_page_element_text(Locators.TRIP_COST)
-        trip_cost_formated = self.get_trip_cost(trip_cost)
+        trip_cost_formated = FormatInput.format_input(trip_cost)
         return trip_cost_formated
     
     @allure.step('Получаем стоимость поездки без форматирования')
@@ -75,14 +76,14 @@ class MainPage(BasePage):
     def check_optimal_mode_elements(self):
         self.select_optimal_mode()
         trip_cost = self.get_page_element_text(Locators.TRIP_COST)
-        trip_cost_formated = self.get_trip_cost(trip_cost)
+        trip_cost_formated = FormatInput.format_input(trip_cost)
         return self.is_element_active(Locators.TYPE_OPTIMAL), int(trip_cost_formated)
     
     @allure.step('Получаем элементы режима Быстрый')
     def check_fast_mode_elements(self):
         self.select_fast_mode()
         trip_cost = self.get_page_element_text(Locators.TRIP_COST)
-        trip_cost_formated = self.get_trip_cost(trip_cost)
+        trip_cost_formated = FormatInput.format_input(trip_cost)
         return self.is_element_active(Locators.TYPE_FAST), int(trip_cost_formated)
     
     @allure.step('Получаем кнопку заказа режима Быстрый')

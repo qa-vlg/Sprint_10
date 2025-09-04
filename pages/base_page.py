@@ -107,9 +107,3 @@ class BasePage:
                 indicator += 1
         return indicator == 0
     
-    def get_trip_cost(self, cost):
-        trip_cost = ''
-        for char in cost:
-            if char.isdigit():
-                trip_cost += char
-        return trip_cost

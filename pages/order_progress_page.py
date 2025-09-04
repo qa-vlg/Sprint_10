@@ -1,6 +1,7 @@
 import allure
 from locators.locators import Locators
 from pages.base_page import BasePage
+from helpers import FormatInput
 
 
 class OrderProgressPage(BasePage):
@@ -43,7 +44,7 @@ class OrderProgressPage(BasePage):
     def confirm_trip_cost(self):
         self.click_on_trip_info()
         trip_price = self.get_page_element_text(Locators.ORDER_INFO_ACTUAL_COST)
-        trip_price_formated = self.get_trip_cost(trip_price)
+        trip_price_formated = FormatInput.format_input(trip_price)
         return trip_price_formated
     
     @allure.step('Нажимаем кнопку отмены')
